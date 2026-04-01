@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision CCF E31 – Bac Pro Boulanger Pâtissier</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f7;
+  --text: #2c2c2c;
+  --text-light: #6b6b6b;
+  --border: #e2ddd5;
+  --card: #ffffff;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --blue-border: #bfdbfe;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --green-border: #bbf7d0;
+  --orange: #ea580c;
+  --orange-light: #fff7ed;
+  --orange-border: #fed7aa;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --amber-border: #fde68a;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --correct-bg: #f0fdf4;
+  --correct-border: #86efac;
+  --memo-bg: #f8fafc;
+  --memo-border: #cbd5e1;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  padding: 48px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 400;
+  margin-bottom: 8px;
+  position: relative;
+}
+header .subtitle {
+  font-size: 0.95rem;
+  opacity: .75;
+  font-weight: 400;
+  position: relative;
+}
+header .badge {
+  display: inline-block;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: .78rem;
+  margin-top: 14px;
+  position: relative;
+  letter-spacing: .3px;
+}
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px 20px 0;
+  max-width: 780px;
+  margin: 0 auto;
+}
+nav a {
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 500;
+  transition: all .2s;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+nav a:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+nav a.blue { border-color: var(--blue-border); background: var(--blue-light); color: var(--blue); }
+nav a.green { border-color: var(--green-border); background: var(--green-light); color: var(--green); }
+nav a.orange { border-color: var(--orange-border); background: var(--orange-light); color: var(--orange); }
+
+/* ── SECTIONS ── */
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 40px 0 6px;
+  padding-top: 10px;
+}
+.section-sub {
+  color: var(--text-light);
+  font-size: .88rem;
+  margin-bottom: 20px;
+}
+
+/* ── MÉMO ── */
+.memo {
+  background: var(--memo-bg);
+  border: 1px solid var(--memo-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.memo-label {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.memo.blue .memo-label { color: var(--blue); }
+.memo.green .memo-label { color: var(--green); }
+.memo.orange .memo-label { color: var(--orange); }
+.memo .formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .88rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+.memo .formula strong { font-weight: 600; }
+.memo .note {
+  font-size: .82rem;
+  color: var(--text-light);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── EXERCICE CARD ── */
+.exercice {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.exercice:hover { box-shadow: var(--shadow-md); }
+
+.ex-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s;
+}
+.ex-header:hover { background: rgba(0,0,0,.015); }
+
+.ex-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  letter-spacing: .3px;
+}
+.ex-num.blue { background: var(--blue-light); color: var(--blue); }
+.ex-num.green { background: var(--green-light); color: var(--green); }
+.ex-num.orange { background: var(--orange-light); color: var(--orange); }
+
+.ex-diff {
+  font-size: .72rem;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.diff-easy { background: #ecfdf5; color: #059669; }
+.diff-mid { background: #fef9c3; color: #a16207; }
+.diff-hard { background: #fef2f2; color: #dc2626; }
+.diff-exam { background: #f3e8ff; color: #7c3aed; }
+
+.ex-title {
+  flex: 1;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.ex-chevron {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  transition: transform .25s;
+}
+.exercice.open .ex-chevron { transform: rotate(180deg); }
+
+.ex-body {
+  display: none;
+  padding: 0 18px 18px;
+  animation: slideDown .25s ease;
+}
+.exercice.open .ex-body { display: block; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ex-body .context {
+  font-size: .9rem;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: #f8f8f6;
+  border-radius: 8px;
+  border-left: 3px solid var(--border);
+  line-height: 1.7;
+}
+.ex-body .context strong { font-weight: 600; }
+.ex-body .context em { font-style: italic; color: var(--text-light); }
+
+.question {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: .9rem;
+}
+.question .q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  font-weight: 600;
+  color: white;
+  background: var(--text);
+  width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.hint {
+  font-size: .82rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 12px 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.hint.tip { background: var(--amber-light); border: 1px solid var(--amber-border); color: #92400e; }
+.hint.warning { background: var(--red-light); border: 1px solid #fecaca; color: #991b1b; }
+
+/* ── CORRECTION ── */
+.correction-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--correct-border);
+  background: var(--correct-bg);
+  color: var(--green);
+  border-radius: 8px;
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all .15s;
+}
+.correction-toggle:hover { background: #dcfce7; }
+
+.correction {
+  display: none;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: var(--correct-bg);
+  border: 1px solid var(--correct-border);
+  font-size: .88rem;
+  animation: slideDown .25s ease;
+}
+.correction.open { display: block; }
+
+.correction .calc-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .84rem;
+  line-height: 2;
+  color: var(--text);
+}
+.correction .calc-result {
+  font-weight: 600;
+  color: var(--green);
+}
+.correction .comment {
+  margin-top: 8px;
+  font-size: .85rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+.correction h4 {
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin: 12px 0 6px;
+  color: var(--text-light);
+}
+.correction h4:first-child { margin-top: 0; }
+
+/* ── TABLE ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+  margin: 12px 0;
+}
+.data-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 40px 20px 30px;
+  color: var(--text-light);
+  font-size: .8rem;
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  nav { flex-direction: column; padding: 14px 16px 0; }
+  nav a { text-align: center; }
+  .ex-header { padding: 12px 14px; gap: 8px; }
+  .ex-body { padding: 0 14px 14px; }
+  .ex-title { font-size: .84rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🥖 Révision CCF E31 – situation 2</h1>
+  <p class="subtitle">Contrats · Paie · TVA & résultat — 9 exercices progressifs</p>
+  <span class="badge">Bac pro boulanger pâtissier · session 2026</span>
+</header>
+
+<nav>
+  <a href="#contrats" class="blue">📄 Bloc 1 – Contrats (3 ex.)</a>
+  <a href="#paie" class="green">💰 Bloc 2 – Paie (3 ex.)</a>
+  <a href="#tva" class="orange">🧾 Bloc 3 – TVA & résultat (3 ex.)</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BLOC 1 — LES CONTRATS                      -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2 class="section-title" id="contrats">📄 Bloc 1 – Les contrats de travail</h2>
+<p class="section-sub">S5.5.3 – Incidences sur le personnel · S5.2.2 – L'embauche et la rémunération</p>
+
+<div class="memo blue">
+  <div class="memo-label">🗂 mémo – les contrats</div>
+  <div class="formula">
+    <strong>CDI</strong> = durée indéterminée, pas de date de fin<br>
+    <strong>CDD</strong> = durée limitée + <strong>motif obligatoire</strong><br>
+    &nbsp;&nbsp;→ remplacement, accroissement d'activité, saisonnier…<br>
+    <strong>CDD saisonnier</strong> = activité récurrente liée à la saison
+  </div>
+  <div class="note">⚠ Le motif du CDD doit correspondre à la situation réelle. Un CDD saisonnier ne peut pas servir à remplacer un congé maternité.</div>
+</div>
+
+<!-- Ex 1 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num blue">Ex. 1</span>
+    <span class="ex-diff diff-easy">⬆ décollage</span>
+    <span class="ex-title">Identifier le type de contrat</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      M. Hassan tient la boulangerie <em>Au Pain Doré</em> à Lyon. Voici son équipe :
+      <table class="data-table">
+        <tr><th>Salarié</th><th>Poste</th><th>Début</th><th>Fin</th></tr>
+        <tr><td>Nora</td><td>Boulangère</td><td>03/03/2020</td><td>—</td></tr>
+        <tr><td>Jordan</td><td>Vendeur</td><td>01/06/2025</td><td>31/08/2025</td></tr>
+        <tr><td>Karim</td><td>Boulanger</td><td>15/09/2021</td><td>—</td></tr>
+      </table>
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Identifiez le type de contrat de chaque salarié. Justifiez en une phrase.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Jordan est embauché chaque été pour faire face aux touristes. Quel est le motif légal de son CDD ?</span></div>
+    <div class="hint tip">💡 Regardez la colonne « fin ». Pas de date de fin = quel type de contrat ?</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1</h4>
+      <div class="calc-line">Nora → pas de date de fin → <span class="calc-result">CDI</span></div>
+      <div class="calc-line">Jordan → date de fin au 31/08/2025 → <span class="calc-result">CDD</span></div>
+      <div class="calc-line">Karim → pas de date de fin → <span class="calc-result">CDI</span></div>
+      <h4>Question 2</h4>
+      <div class="calc-line">Jordan est recruté chaque été pour l'afflux de touristes → activité récurrente liée à la saison.</div>
+      <div class="calc-line">Motif légal : <span class="calc-result">CDD saisonnier</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 2 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num blue">Ex. 2</span>
+    <span class="ex-diff diff-mid">⬆⬆ intermédiaire</span>
+    <span class="ex-title">Repérer des erreurs dans une offre d'emploi</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      M. Hassan rédige une offre pour remplacer Nora (en congé maternité) :<br><br>
+      <em>« Nous recherchons un(e) vendeur(se) pour remplacer Nora pendant son congé maternité. Contrat proposé : CDD de 3 mois, renouvelable 3 fois si nécessaire. Durée hebdomadaire : 35 h. Rémunération : SMIC. Pas de période d'essai. »</em>
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Identifiez deux erreurs juridiques dans cette offre.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Pour chaque erreur, indiquez la règle légale correcte.</span></div>
+    <div class="question"><span class="q-num">3</span><span>Quelles conséquences ces erreurs peuvent-elles avoir pour M. Hassan ?</span></div>
+    <div class="hint warning">⚠ Un CDD peut-il être renouvelé 3 fois ? Combien de renouvellements sont autorisés par la loi ?</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Erreur 1 – le nombre de renouvellements</h4>
+      <div class="calc-line">L'offre dit <em>« renouvelable 3 fois »</em>.</div>
+      <div class="calc-line">Règle : un CDD ne peut être renouvelé que <span class="calc-result">2 fois maximum</span>.</div>
+      <h4>Erreur 2 – l'absence de période d'essai</h4>
+      <div class="calc-line">L'offre dit <em>« pas de période d'essai »</em>.</div>
+      <div class="calc-line">Règle : la période d'essai n'est pas obligatoire, mais l'employeur peut la prévoir. En revanche, l'offre indique « vendeur(se) » alors que Nora est <span class="calc-result">boulangère</span> : le poste de remplacement doit correspondre au poste du salarié absent.</div>
+      <h4>Conséquences</h4>
+      <div class="calc-line">Le CDD peut être <span class="calc-result">requalifié en CDI</span> par le conseil de prud'hommes.</div>
+      <div class="comment">M. Hassan devrait alors verser des indemnités au salarié.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 3 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num blue">Ex. 3</span>
+    <span class="ex-diff diff-hard">⬆⬆⬆ niveau examen</span>
+    <span class="ex-title">Choisir le contrat adapté à une situation</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      Jordan (CDD saisonnier vendeur) termine son contrat le 31 août. Il demande à rester pour remplacer Nora (boulangère en congé maternité) à partir du 1er septembre.<br><br>
+      M. Hassan lui propose un <strong>CDD saisonnier de 3 mois</strong> sur le poste de Nora.
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Ce choix est-il juridiquement adapté ? Justifiez.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Quel type de contrat devrait-il proposer ? Pourquoi ?</span></div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1</h4>
+      <div class="calc-line"><span class="calc-result">Non</span>, ce choix n'est pas adapté.</div>
+      <div class="calc-line">Un CDD saisonnier suppose une activité récurrente liée à la saison.</div>
+      <div class="calc-line">Or, remplacer un congé maternité n'a rien de saisonnier.</div>
+      <h4>Question 2</h4>
+      <div class="calc-line">M. Hassan devrait proposer un <span class="calc-result">CDD de remplacement</span>.</div>
+      <div class="calc-line">Motif : remplacement d'un salarié absent (congé maternité de Nora).</div>
+      <div class="comment">Le motif du CDD doit toujours refléter la réalité de la situation. Sinon, risque de requalification en CDI.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BLOC 2 — LA PAIE                           -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2 class="section-title" id="paie">💰 Bloc 2 – La paie</h2>
+<p class="section-sub">S5.4.1 – L'organisation créatrice de richesses · Rémunération du travail</p>
+
+<div class="memo green">
+  <div class="memo-label">🗂 mémo – calculs de paie</div>
+  <div class="formula">
+    <strong>Salaire brut</strong> = heures mensuelles × taux horaire brut<br>
+    <strong>Cotisations salariales</strong> = brut × taux salarial<br>
+    <strong>Salaire net</strong> = brut − cotisations salariales<br>
+    <strong>Cotisations patronales</strong> = brut × taux patronal<br>
+    <strong>Coût total employeur</strong> = brut + cotisations patronales<br>
+    <strong>Prime de précarité</strong> = 10 % du total brut versé sur tout le CDD
+  </div>
+  <div class="note">Le salaire brut doit toujours être ≥ au SMIC (heures × SMIC horaire). La prime de précarité n'est pas due pour les CDD saisonniers.</div>
+</div>
+
+<!-- Ex 4 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num green">Ex. 4</span>
+    <span class="ex-diff diff-easy">⬆ décollage</span>
+    <span class="ex-title">Calculer un salaire brut et vérifier le SMIC</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      Jordan travaille <strong>30 h/semaine</strong>, soit <strong>130 h/mois</strong>.<br>
+      Son taux horaire brut est de <strong>12,50 €</strong>.<br>
+      Le SMIC horaire est de <strong>11,88 €</strong>.
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Calculez le salaire brut mensuel de Jordan.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Vérifiez que son salaire est conforme au SMIC.</span></div>
+    <div class="hint tip">💡 Pour vérifier le SMIC, calculez : 130 h × 11,88 €. Le brut de Jordan doit être supérieur ou égal.</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1</h4>
+      <div class="calc-line">130 × 12,50</div>
+      <div class="calc-line">= <span class="calc-result">1 625 € brut</span></div>
+      <h4>Question 2</h4>
+      <div class="calc-line">SMIC mensuel = 130 × 11,88 = 1 544,40 €</div>
+      <div class="calc-line">1 625 &gt; 1 544,40 → <span class="calc-result">conforme au SMIC ✓</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 5 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num green">Ex. 5</span>
+    <span class="ex-diff diff-mid">⬆⬆ intermédiaire</span>
+    <span class="ex-title">Du brut au net + coût employeur</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      Salaire brut de Jordan : <strong>1 625 €</strong>.<br>
+      Taux de cotisations salariales : <strong>22 %</strong>.<br>
+      Taux de cotisations patronales : <strong>42 %</strong>.
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Calculez les cotisations salariales.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Déduisez le salaire net.</span></div>
+    <div class="question"><span class="q-num">3</span><span>Calculez le coût total pour M. Hassan.</span></div>
+    <div class="hint tip">💡 Le net, c'est ce que le salarié reçoit. Le coût employeur, c'est ce que le patron paie au total.</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1 – cotisations salariales</h4>
+      <div class="calc-line">1 625 × 0,22 = <span class="calc-result">357,50 €</span></div>
+      <h4>Question 2 – salaire net</h4>
+      <div class="calc-line">1 625 − 357,50 = <span class="calc-result">1 267,50 €</span></div>
+      <h4>Question 3 – coût employeur</h4>
+      <div class="calc-line">Cotisations patronales = 1 625 × 0,42 = 682,50 €</div>
+      <div class="calc-line">Coût total = 1 625 + 682,50 = <span class="calc-result">2 307,50 €</span></div>
+      <div class="comment">Jordan reçoit 1 267,50 € sur son compte, mais il coûte 2 307,50 € à M. Hassan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 6 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num green">Ex. 6</span>
+    <span class="ex-diff diff-hard">⬆⬆⬆ niveau examen</span>
+    <span class="ex-title">Calculer la prime de précarité</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      Jordan a travaillé 3 mois en CDD (juin, juillet, août 2025).<br>
+      Sur toute la durée de son contrat, il a perçu un total de <strong>4 875 € brut</strong>.
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Expliquez ce qu'est la prime de précarité et qui y a droit.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Calculez le montant de la prime de précarité de Jordan.</span></div>
+    <div class="question"><span class="q-num">3</span><span>Jordan aurait-il droit à cette prime s'il était en CDD saisonnier ?</span></div>
+    <div class="hint warning">⚠ Attention : tous les CDD ne donnent pas droit à la prime de précarité. Les CDD saisonniers en sont exclus.</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1</h4>
+      <div class="calc-line">La prime de précarité est une indemnité versée au salarié à la fin d'un CDD.</div>
+      <div class="calc-line">Elle compense l'instabilité liée à un contrat à durée limitée.</div>
+      <h4>Question 2</h4>
+      <div class="calc-line">4 875 × 10 %</div>
+      <div class="calc-line">= 4 875 × 0,10</div>
+      <div class="calc-line">= <span class="calc-result">487,50 €</span></div>
+      <h4>Question 3</h4>
+      <div class="calc-line"><span class="calc-result">Non</span>, le CDD saisonnier est exclu du dispositif de prime de précarité.</div>
+      <div class="comment">C'est un piège fréquent au CCF : bien distinguer CDD « classique » et CDD saisonnier.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BLOC 3 — TVA & RÉSULTAT                    -->
+<!-- ═══════════════════════════════════════════ -->
+
+<h2 class="section-title" id="tva">🧾 Bloc 3 – TVA & résultat</h2>
+<p class="section-sub">S5.4.1 – Organisation créatrice de richesses · S5.4.2 – Relations avec les partenaires extérieurs</p>
+
+<div class="memo orange">
+  <div class="memo-label">🗂 mémo – TVA & résultat</div>
+  <div class="formula">
+    <strong>Montant HT</strong> = montant TTC ÷ (1 + taux de TVA)<br>
+    <strong>TVA collectée</strong> = montant TTC − montant HT<br>
+    <strong>TVA à payer</strong> = TVA collectée − TVA déductible<br>
+    <strong>Résultat</strong> = CA HT total − total des charges
+  </div>
+  <div class="note">Taux de TVA courants en boulangerie : 5,5 % pour le pain et les viennoiseries, 10 % pour les sandwiches et le snacking.</div>
+</div>
+
+<!-- Ex 7 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num orange">Ex. 7</span>
+    <span class="ex-diff diff-easy">⬆ décollage</span>
+    <span class="ex-title">Passer du TTC au HT</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      En juillet 2025, <em>Au Pain Doré</em> a réalisé les ventes suivantes :
+      <table class="data-table">
+        <tr><th>Produit</th><th>Montant TTC</th><th>Taux TVA</th></tr>
+        <tr><td>Pain et pains spéciaux</td><td>8 320 €</td><td>5,5 %</td></tr>
+        <tr><td>Viennoiseries et pâtisseries</td><td>5 460 €</td><td>5,5 %</td></tr>
+        <tr><td>Sandwiches et snacking</td><td>1 872 €</td><td>10 %</td></tr>
+      </table>
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Calculez le montant HT de chaque catégorie de ventes.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Calculez le chiffre d'affaires HT total de juillet 2025.</span></div>
+    <div class="hint tip">💡 Pour passer du TTC au HT : divisez par (1 + taux). Exemple pour 5,5 % : divisez par 1,055.</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1</h4>
+      <div class="calc-line">Pain : 8 320 ÷ 1,055 = <span class="calc-result">7 886,26 €</span></div>
+      <div class="calc-line">Viennoiseries : 5 460 ÷ 1,055 = <span class="calc-result">5 175,36 €</span></div>
+      <div class="calc-line">Sandwiches : 1 872 ÷ 1,10 = <span class="calc-result">1 701,82 €</span></div>
+      <h4>Question 2</h4>
+      <div class="calc-line">CA HT = 7 886,26 + 5 175,36 + 1 701,82</div>
+      <div class="calc-line">= <span class="calc-result">14 763,44 €</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 8 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num orange">Ex. 8</span>
+    <span class="ex-diff diff-mid">⬆⬆ intermédiaire</span>
+    <span class="ex-title">Calculer la TVA à payer à l'État</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      D'après l'exercice précédent :<br>
+      CA TTC total = <strong>15 652 €</strong> · CA HT total = <strong>14 763,44 €</strong><br>
+      TVA déductible sur les achats du mois = <strong>480 €</strong>.
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Calculez la TVA collectée.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Calculez la TVA à payer à l'État.</span></div>
+    <div class="hint tip">💡 La TVA collectée = ce que le client a payé en TVA. La TVA déductible = ce que M. Hassan a payé en TVA à ses fournisseurs. La différence va à l'État.</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1 – TVA collectée</h4>
+      <div class="calc-line">15 652 − 14 763,44</div>
+      <div class="calc-line">= <span class="calc-result">888,56 €</span></div>
+      <h4>Question 2 – TVA à payer</h4>
+      <div class="calc-line">888,56 − 480</div>
+      <div class="calc-line">= <span class="calc-result">408,56 €</span></div>
+      <div class="comment">M. Hassan devra verser 408,56 € de TVA à l'État pour juillet 2025.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Ex 9 -->
+<div class="exercice">
+  <div class="ex-header" onclick="toggle(this)">
+    <span class="ex-num orange">Ex. 9</span>
+    <span class="ex-diff diff-exam">🏁 niveau examen</span>
+    <span class="ex-title">Résultat et analyse de l'évolution des charges</span>
+    <span class="ex-chevron">▼</span>
+  </div>
+  <div class="ex-body">
+    <div class="context">
+      Charges de juillet 2025 :
+      <table class="data-table">
+        <tr><th>Poste</th><th>Montant</th></tr>
+        <tr><td>Salaires bruts</td><td>5 850 €</td></tr>
+        <tr><td>Cotisations patronales</td><td>2 457 €</td></tr>
+        <tr><td>Achats matières premières</td><td>3 100 €</td></tr>
+        <tr><td>Loyer et charges locatives</td><td>1 200 €</td></tr>
+        <tr><td>Autres charges</td><td>400 €</td></tr>
+      </table>
+      CA HT total de juillet 2025 = <strong>14 763,44 €</strong>.<br>
+      Charges de juillet 2024 = <strong>10 200 €</strong>. Les charges ont augmenté de <strong>8 %</strong>.
+    </div>
+    <div class="question"><span class="q-num">1</span><span>Calculez le total des charges de juillet 2025.</span></div>
+    <div class="question"><span class="q-num">2</span><span>Calculez le résultat net de juillet 2025.</span></div>
+    <div class="question"><span class="q-num">3</span><span>Vérifiez le montant des charges 2025 à partir de celles de 2024 (+8 %). Commentez.</span></div>
+    <div class="hint warning">⚠ Le résultat peut être positif (bénéfice) ou négatif (perte). Lisez bien le signe.</div>
+    <button class="correction-toggle" onclick="toggleCorrection(this)">✅ Voir la correction</button>
+    <div class="correction">
+      <h4>Question 1 – total des charges</h4>
+      <div class="calc-line">5 850 + 2 457 + 3 100 + 1 200 + 400</div>
+      <div class="calc-line">= <span class="calc-result">13 007 €</span></div>
+      <h4>Question 2 – résultat</h4>
+      <div class="calc-line">14 763,44 − 13 007</div>
+      <div class="calc-line">= <span class="calc-result">1 756,44 € (bénéfice)</span></div>
+      <h4>Question 3 – vérification</h4>
+      <div class="calc-line">Charges 2024 × 1,08 = 10 200 × 1,08 = <span class="calc-result">11 016 €</span></div>
+      <div class="calc-line">Or les charges réelles de 2025 sont de 13 007 €, soit bien plus que 11 016 €.</div>
+      <div class="comment">Les charges ont en réalité augmenté de (13 007 − 10 200) ÷ 10 200 × 100 ≈ 27,5 %, et non de 8 %. L'entreprise doit surveiller cette hausse pour préserver sa rentabilité.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Bac pro boulanger pâtissier – CCF E31 situation 2 · Session 2026 · 9 exercices progressifs
+</footer>
+
+<script>
+function toggle(header) {
+  header.closest('.exercice').classList.toggle('open');
+}
+function toggleCorrection(btn) {
+  const corr = btn.nextElementSibling;
+  corr.classList.toggle('open');
+  btn.textContent = corr.classList.contains('open') ? '🔒 Masquer la correction' : '✅ Voir la correction';
+}
+</script>
+</body>
+</html>
